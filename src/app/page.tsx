@@ -1,102 +1,109 @@
+"use client";
 import Image from "next/image";
 
-export default function Home() {
+export default function Portfolio() {
   return (
-    <div className="font-sans grid grid-rows-[20px_1fr_20px] items-center justify-items-center min-h-screen p-8 pb-20 gap-16 sm:p-20">
-      <main className="flex flex-col gap-[32px] row-start-2 items-center sm:items-start">
-        <Image
-          className="dark:invert"
-          src="/next.svg"
-          alt="Next.js logo"
-          width={180}
-          height={38}
-          priority
-        />
-        <ol className="font-mono list-inside list-decimal text-sm/6 text-center sm:text-left">
-          <li className="mb-2 tracking-[-.01em]">
-            Get started by editing{" "}
-            <code className="bg-black/[.05] dark:bg-white/[.06] font-mono font-semibold px-1 py-0.5 rounded">
-              src/app/page.tsx
-            </code>
-            .
-          </li>
-          <li className="tracking-[-.01em]">
-            Save and see your changes instantly.
-          </li>
-        </ol>
-
-        <div className="flex gap-4 items-center flex-col sm:flex-row">
-          <a
-            className="rounded-full border border-solid border-transparent transition-colors flex items-center justify-center bg-foreground text-background gap-2 hover:bg-[#383838] dark:hover:bg-[#ccc] font-medium text-sm sm:text-base h-10 sm:h-12 px-4 sm:px-5 sm:w-auto"
-            href="https://vercel.com/new?utm_source=create-next-app&utm_medium=appdir-template-tw&utm_campaign=create-next-app"
-            target="_blank"
-            rel="noopener noreferrer"
-          >
-            <Image
-              className="dark:invert"
-              src="/vercel.svg"
-              alt="Vercel logomark"
-              width={20}
-              height={20}
-            />
-            Deploy now
-          </a>
-          <a
-            className="rounded-full border border-solid border-black/[.08] dark:border-white/[.145] transition-colors flex items-center justify-center hover:bg-[#f2f2f2] dark:hover:bg-[#1a1a1a] hover:border-transparent font-medium text-sm sm:text-base h-10 sm:h-12 px-4 sm:px-5 w-full sm:w-auto md:w-[158px]"
-            href="https://nextjs.org/docs?utm_source=create-next-app&utm_medium=appdir-template-tw&utm_campaign=create-next-app"
-            target="_blank"
-            rel="noopener noreferrer"
-          >
-            Read our docs
-          </a>
+    <div className="font-sans scroll-smooth">
+      {/* Navbar */}
+      <nav className="flex justify-between items-center px-8 py-4 bg-gray-900 text-white shadow-lg sticky top-0">
+        <h1 className="text-2xl font-bold text-yellow-400">MyPortfolio</h1>
+        <div className="space-x-6">
+          <a href="#home" className="hover:text-yellow-400">Home</a>
+          <a href="#about" className="hover:text-yellow-400">About</a>
+          <a href="#projects" className="hover:text-yellow-400">Projects</a>
+          <a href="#contact" className="hover:text-yellow-400">Contact</a>
         </div>
-      </main>
-      <footer className="row-start-3 flex gap-[24px] flex-wrap items-center justify-center">
+      </nav>
+
+      {/* Home Section */}
+      <section
+        id="home"
+        className="min-h-screen flex flex-col items-center justify-center text-center bg-gradient-to-r from-yellow-100 to-gray-100 px-6"
+      >
+        <Image
+          src="/abc.jpg"
+          alt="Profile"
+          width={200}
+          height={200}
+          className="rounded-full shadow-2xl mb-6 border-4 border-yellow-400"
+        />
+        <h1 className="text-5xl font-extrabold text-gray-900 mb-4">
+          Hi, I'm <span className="text-yellow-600">Areeba</span>
+        </h1>
+        <p className="text-xl text-gray-700 mb-6">
+          A passionate <span className="font-semibold">Web Developer</span> 🚀
+        </p>
         <a
-          className="flex items-center gap-2 hover:underline hover:underline-offset-4"
-          href="https://nextjs.org/learn?utm_source=create-next-app&utm_medium=appdir-template-tw&utm_campaign=create-next-app"
-          target="_blank"
-          rel="noopener noreferrer"
+          href="#projects"
+          className="bg-yellow-500 text-white px-6 py-3 rounded-lg shadow-lg hover:bg-yellow-600 transition"
         >
-          <Image
-            aria-hidden
-            src="/file.svg"
-            alt="File icon"
-            width={16}
-            height={16}
-          />
-          Learn
+          View My Work
         </a>
-        <a
-          className="flex items-center gap-2 hover:underline hover:underline-offset-4"
-          href="https://vercel.com/templates?framework=next.js&utm_source=create-next-app&utm_medium=appdir-template-tw&utm_campaign=create-next-app"
-          target="_blank"
-          rel="noopener noreferrer"
-        >
-          <Image
-            aria-hidden
-            src="/window.svg"
-            alt="Window icon"
-            width={16}
-            height={16}
+      </section>
+
+      {/* About Section */}
+      <section id="about" className="min-h-screen flex flex-col items-center justify-center bg-white px-6 py-12">
+        <h2 className="text-4xl font-bold mb-6 text-yellow-600">About Me</h2>
+        <p className="max-w-3xl text-gray-700 text-lg leading-relaxed text-center">
+          I'm a dedicated developer skilled in <b>Next.js, Tailwind CSS, and modern web technologies</b>.  
+          I love building clean, responsive, and user-friendly websites. My goal is to provide creative digital solutions
+          that help businesses and individuals shine online ✨.
+        </p>
+      </section>
+
+      {/* Projects Section */}
+      <section id="projects" className="min-h-screen bg-gray-50 flex flex-col items-center justify-center px-6 py-12">
+        <h2 className="text-4xl font-bold mb-10 text-yellow-600">My Projects</h2>
+        <div className="grid md:grid-cols-3 gap-8 max-w-6xl">
+          <div className="bg-white shadow-lg rounded-xl p-6 hover:scale-105 transition">
+            <Image src="/vc.jpg" alt="Project 1" width={400} height={250} className="rounded-lg mb-4" />
+            <h3 className="text-2xl font-semibold">E-Commerce Website</h3>
+            <p className="text-gray-600">A fully responsive store built with Next.js and Tailwind CSS.</p>
+          </div>
+          <div className="bg-white shadow-lg rounded-xl p-6 hover:scale-105 transition">
+            <Image src="/ac.jpg" alt="Project 2" width={400} height={250} className="rounded-lg mb-4" />
+            <h3 className="text-2xl font-semibold">Business Website</h3>
+            <p className="text-gray-600">A corporate site for showcasing services and company profile.</p>
+          </div>
+          <div className="bg-white shadow-lg rounded-xl p-6 hover:scale-105 transition">
+            <Image src="/img.jpg" alt="Project 3" width={400} height={250} className="rounded-lg mb-4" />
+            <h3 className="text-2xl font-semibold">Event Website</h3>
+            <p className="text-gray-600">A stylish wedding & event invitation website with RSVP form.</p>
+          </div>
+        </div>
+      </section>
+
+      {/* Contact Section */}
+      <section id="contact" className="min-h-screen bg-gradient-to-r from-yellow-100 to-gray-100 flex flex-col items-center justify-center px-6 py-12">
+        <h2 className="text-4xl font-bold mb-6 text-yellow-700">Contact Me</h2>
+        <form className="bg-white shadow-xl rounded-xl p-8 w-full max-w-md space-y-4">
+          <input
+            type="text"
+            placeholder="Your Name"
+            className="w-full border rounded-lg p-3 focus:outline-none focus:ring-2 focus:ring-yellow-500"
           />
-          Examples
-        </a>
-        <a
-          className="flex items-center gap-2 hover:underline hover:underline-offset-4"
-          href="https://nextjs.org?utm_source=create-next-app&utm_medium=appdir-template-tw&utm_campaign=create-next-app"
-          target="_blank"
-          rel="noopener noreferrer"
-        >
-          <Image
-            aria-hidden
-            src="/globe.svg"
-            alt="Globe icon"
-            width={16}
-            height={16}
+          <input
+            type="email"
+            placeholder="Your Email"
+            className="w-full border rounded-lg p-3 focus:outline-none focus:ring-2 focus:ring-yellow-500"
           />
-          Go to nextjs.org →
-        </a>
+          <textarea
+            placeholder="Your Message"
+            rows={4}
+            className="w-full border rounded-lg p-3 focus:outline-none focus:ring-2 focus:ring-yellow-500"
+          ></textarea>
+          <button
+            type="submit"
+            className="w-full bg-yellow-500 text-white px-6 py-3 rounded-lg hover:bg-yellow-600 transition"
+          >
+            Send Message
+          </button>
+        </form>
+      </section>
+
+      {/* Footer */}
+      <footer className="bg-gray-900 text-white py-6 text-center">
+        <p>© 2025 MyPortfolio. All rights reserved.</p>
       </footer>
     </div>
   );
